@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ESQUEMA XSD: usuarios.xsd
+    Descripción: Valida el documento XML usuarios.xml con datos de usuarios
+                registrados en una aplicación web.
+    Actividad: Validación de XML con XSD y Expresiones Regulares
+    Módulo: Lenguajes de Marcas - DAM
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <xs:element name="usuarios">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- Se permite uno o más usuarios (minOccurs=1, maxOccurs=unbounded) -->
+                <xs:element name="usuario" type="tipoUsuario"
+                            minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:complexType name="tipoUsuario">
+        <xs:sequence>
+            <!-- Nombre completo: texto libre, entre 2 y 100 caracteres -->
+            <xs:element name="nombreCompleto">
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:minLength value="2"/>
+                        <xs:maxLength value="100"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+
+            <!-- Nombre de usuario: validado con expresión regular -->
+            <xs:element name="nombreUsuario" type="tipoNombreUsuario"/>
+
+            <!-- Correo electrónico: validado con expresión regular -->
+            <xs:element name="email" type="tipoEmail"/>
+
+            <!-- Teléfono: validado con expresión regular (formato España) -->
+            <xs:element name="telefono" type="tipoTelefono"/>
+
+            <!-- Código postal: validado con expresión regular (formato España) -->
+            <xs:element name="codigoPostal" type="tipoCodigoPostal"/>
+
+            <!-- Contraseña: validada con expresión regular -->
+            <xs:element name="contrasena" type="tipoContrasena"/>
+        </xs:sequence>
+
+        <!-- Atributo id: identificador único del usuario, requerido -->
+        <xs:attribute name="id" type="xs:string" use="required"/>
+    </xs:complexType>
+    <xs:simpleType name="tipoNombreUsuario">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-z][a-z0-9_.]{2,19}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipoEmail">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,6}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipoTelefono">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(\+34)?[6789][0-9]{8}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipoCodigoPostal">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="tipoContrasena">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[A-Za-z0-9@#$%\^&amp;*!\-_+=?]{8,}"/>
+        </xs:restriction>
+    </xs:simpleType>
+</xs:schema>

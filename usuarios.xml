@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Documento XML con datos de usuarios registrados en una aplicación web -->
+<!-- Vinculado al esquema XSD mediante noNamespaceSchemaLocation -->
+<usuarios xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="usuarios.xsd">
+
+    <!-- Usuario 1 -->
+    <usuario id="U001">
+        <nombreCompleto>Javier Oliveros</nombreCompleto>
+        <nombreUsuario>javieroliveros92</nombreUsuario>
+        <email>javieroliveros@gmail.com</email>
+        <telefono>+34612345678</telefono>
+        <codigoPostal>41013</codigoPostal>
+        <contrasena>Javier@92xZ</contrasena>
+    </usuario>
+
+    <!-- Usuario 2 -->
+    <usuario id="U002">
+        <nombreCompleto>Pablo Azogue</nombreCompleto>
+        <nombreUsuario>pabloazogue01</nombreUsuario>
+        <email>pabloazogue@gmail.com</email>
+        <telefono>+34698765432</telefono>
+        <codigoPostal>28001</codigoPostal>
+        <contrasena>Pablo#2024aZ</contrasena>
+    </usuario>
+
+    <!-- Usuario 3 -->
+    <usuario id="U003">
+        <nombreCompleto>María López García</nombreCompleto>
+        <nombreUsuario>mlopezg99</nombreUsuario>
+        <email>mlopezg99@gmail.com</email>
+        <telefono>+34711223344</telefono>
+        <codigoPostal>08001</codigoPostal>
+        <contrasena>Maria$99Lp</contrasena>
+    </usuario>
+
+    <!-- Usuario 4 -->
+    <usuario id="U004">
+        <nombreCompleto>Carlos Fernández Ruiz</nombreCompleto>
+        <nombreUsuario>carlosfr2000</nombreUsuario>
+        <email>carlosfr2000@gmail.com</email>
+        <telefono>+34933445566</telefono>
+        <codigoPostal>46001</codigoPostal>
+        <contrasena>Carlos!00Rf</contrasena>
+    </usuario>
+
+    <!-- Usuario 5 -->
+    <usuario id="U005">
+        <nombreCompleto>Ana Martínez Soto</nombreCompleto>
+        <nombreUsuario>anamartinez_s</nombreUsuario>
+        <email>anamartinez.soto@gmail.com</email>
+        <telefono>+34876543210</telefono>
+        <codigoPostal>18001</codigoPostal>
+        <contrasena>Ana_2024Ms!</contrasena>
+    </usuario>
+
+</usuarios>
